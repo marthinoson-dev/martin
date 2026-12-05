@@ -11,3 +11,6 @@ __pycache__/
 
 # 로컬 도구 설정
 .claude/
+
+# 자동 동기화 로그
+auto_sync.log
