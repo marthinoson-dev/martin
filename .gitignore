@@ -1,0 +1,13 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Streamlit 비밀값
+.streamlit/secrets.toml
+
+# 엑셀 임시(잠금) 파일
+~$*
+
+# 로컬 도구 설정
+.claude/
