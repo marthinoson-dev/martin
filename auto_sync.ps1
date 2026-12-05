@@ -43,14 +43,15 @@ try {
 
     $staged = Invoke-Git diff --cached --name-only
     if (-not $staged) { exit 0 }
-    $n = ($staged -split "`n").Count
+    $files = @($staged -split "`r?`n" | Where-Object { $_ })
+    $n = $files.Count
     $msg = "Auto-sync: {0} ({1} file(s))" -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $n
     Invoke-Git commit -q -m $msg | Out-Null
 
     # take in anything pushed from elsewhere, then push
     Invoke-Git pull -q --rebase --autostash origin main | Out-Null
     Invoke-Git push -q origin main | Out-Null
-    Write-Log "PUSHED $n file(s): $($staged -replace "`n", ', ')"
+    Write-Log "PUSHED $n file(s): $($files -join ', ')"
 }
 catch {
     Write-Log "ERROR $($_.Exception.Message)"
